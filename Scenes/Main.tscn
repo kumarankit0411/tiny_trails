@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://3r0a1jmcs3ak"]
 
+[ext_resource type="Script" uid="uid://d1pwtrrysjd5g" path="res://Scripts/bike_test.gd" id="1_r150o"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_2gqsk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2gqsk"]
@@ -34,6 +36,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_2gqsk")
 
 [node name="Bike" type="Node3D" parent="." unique_id=1874601128]
+script = ExtResource("1_r150o")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bike" unique_id=75601967]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.8, 0)
