@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://3r0a1jmcs3ak"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2gqsk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2gqsk"]
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2gqsk"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2gqsk"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.15
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xxlqu"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.15
+
+[node name="Node3D" type="Node3D" unique_id=782384193]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2071206951]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=749448725]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 3, 6)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=710450401]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=60950119]
+mesh = SubResource("PlaneMesh_2gqsk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=46027386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_2gqsk")
+
+[node name="Bike" type="Node3D" parent="." unique_id=1874601128]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bike" unique_id=75601967]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_2gqsk")
+
+[node name="FrontWheel" type="MeshInstance3D" parent="Bike" unique_id=1234920551]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, -0.85)
+mesh = SubResource("CylinderMesh_2gqsk")
+
+[node name="RearWheel" type="MeshInstance3D" parent="Bike" unique_id=1604961833]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, 0.85)
+mesh = SubResource("CylinderMesh_xxlqu")
