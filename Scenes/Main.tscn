@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://3r0a1jmcs3ak"]
 
+[ext_resource type="Script" uid="uid://c7kktffwroljd" path="res://Scripts/chase_camera.gd" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://d1pwtrrysjd5g" path="res://Scripts/bike_test.gd" id="1_r150o"]
+[ext_resource type="Script" uid="uid://doxxdbkqunubo" path="res://Scripts/camp_zone.gd" id="3_kln2b"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_2gqsk"]
 
@@ -9,22 +11,40 @@ size = Vector3(2, 0.1, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2gqsk"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_2gqsk"]
-top_radius = 0.35
-bottom_radius = 0.35
-height = 0.15
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_xxlqu"]
 top_radius = 0.35
 bottom_radius = 0.35
 height = 0.15
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_2gqsk"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_2gqsk"]
+radius = 0.35
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxlqu"]
+albedo_color = Color(0.9554942, 0.4609071, 0.15254977, 1)
+emission_enabled = true
+emission = Color(0.8559914, 0.43421155, 0.14727533, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8qgrk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x05tj"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2gqsk"]
+radius = 3.0
+
 [node name="Node3D" type="Node3D" unique_id=782384193]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2071206951]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=749448725]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=749448725 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 3, 6)
+script = ExtResource("1_idj7w")
+target = NodePath("../Bike")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=710450401]
 
@@ -38,14 +58,59 @@ shape = SubResource("BoxShape3D_2gqsk")
 [node name="Bike" type="Node3D" parent="." unique_id=1874601128]
 script = ExtResource("1_r150o")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bike" unique_id=75601967]
-transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.8, 0)
+[node name="Visuals" type="Node3D" parent="Bike" unique_id=1645098912]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bike/Visuals" unique_id=75601967]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 1.2, 0)
 mesh = SubResource("BoxMesh_2gqsk")
 
-[node name="FrontWheel" type="MeshInstance3D" parent="Bike" unique_id=1234920551]
+[node name="RearWheel" type="MeshInstance3D" parent="Bike/Visuals" unique_id=1604961833]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, 0.85)
+mesh = SubResource("CylinderMesh_xxlqu")
+
+[node name="FrontWheel" type="MeshInstance3D" parent="Bike/Visuals" unique_id=1234920551]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, -0.85)
 mesh = SubResource("CylinderMesh_2gqsk")
 
-[node name="RearWheel" type="MeshInstance3D" parent="Bike" unique_id=1604961833]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, 0.85)
-mesh = SubResource("CylinderMesh_xxlqu")
+[node name="CampSite" type="Node3D" parent="." unique_id=877725418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="FireCore" type="MeshInstance3D" parent="CampSite" unique_id=683670031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("SphereMesh_2gqsk")
+surface_material_override/0 = SubResource("StandardMaterial3D_xxlqu")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CampSite" unique_id=1561000280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(0.9443035, 0.47218806, 0.18399838, 1)
+light_energy = 3.0
+
+[node name="LeftBoulder" type="MeshInstance3D" parent="CampSite" unique_id=999624509]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 5, 0.4, -14)
+mesh = SubResource("BoxMesh_8qgrk")
+
+[node name="RightBoulder" type="MeshInstance3D" parent="CampSite" unique_id=294058785]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -5, 0.4, -5)
+mesh = SubResource("BoxMesh_x05tj")
+
+[node name="CampZone" type="Area3D" parent="CampSite" unique_id=1373706567 node_paths=PackedStringArray("bike", "prompt_label")]
+script = ExtResource("3_kln2b")
+bike = NodePath("../../Bike")
+prompt_label = NodePath("../../CanvasLayer/CampPromptLabel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CampSite/CampZone" unique_id=680616208]
+shape = SubResource("CylinderShape3D_2gqsk")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=850962033]
+
+[node name="CampPromptLabel" type="Label" parent="CanvasLayer" unique_id=1325258614]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press Enter to pitch camp"
+horizontal_alignment = 1
