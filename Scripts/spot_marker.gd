@@ -3,6 +3,8 @@ extends Node3D
 @export var bike: Node3D
 @export var status_label: Label
 @export var camp_zone: Area3D
+@export var game_progress: Node
+@export var spot_id: String = "overlook_spot"
 @export var spot_radius: float = 3.0
 @export var spot_message: String = "Scenic overlook reached — Ride on or head to camp"
 
@@ -23,6 +25,8 @@ func _process(_delta: float) -> void:
 		status_label.visible = true
 		status_label.text = spot_message
 		was_near = true
+		if game_progress and game_progress.has_method("mark_discovered"):
+			game_progress.mark_discovered(spot_id)
 	elif was_near:
 		status_label.visible = false
 		was_near = false
