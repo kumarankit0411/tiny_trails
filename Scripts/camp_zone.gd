@@ -3,6 +3,7 @@ extends Area3D
 @export var bike: Node3D
 @export var prompt_label: Label
 @export var trigger_radius: float = 3.0
+@export var overlook_spot: Node3D
 
 var is_camped: bool = false
 
@@ -19,7 +20,8 @@ func _process(_delta: float) -> void:
 	var in_range := flat_bike_pos.distance_to(flat_camp_pos) <= trigger_radius
 
 	if not in_range and not is_camped:
-		prompt_label.visible = false
+		if not _is_bike_near_overlook():
+			prompt_label.visible = false
 		return
 
 	prompt_label.visible = true
@@ -36,3 +38,10 @@ func _process(_delta: float) -> void:
 func _apply_camp_state() -> void:
 	if bike and bike.has_method("set_process"):
 		bike.set_process(not is_camped)
+		
+func _is_bike_near_overlook() -> bool:
+	if not overlook_spot or not bike:
+		return false
+	var flat_bike := Vector2(bike.global_position.x, bike.global_position.z)
+	var flat_spot := Vector2(overlook_spot.global_position.x, overlook_spot.global_position.z)
+	return flat_bike.distance_to(flat_spot) <= 3.0

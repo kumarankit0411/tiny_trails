@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c7kktffwroljd" path="res://Scripts/chase_camera.gd" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://d1pwtrrysjd5g" path="res://Scripts/bike_test.gd" id="1_r150o"]
 [ext_resource type="Script" uid="uid://doxxdbkqunubo" path="res://Scripts/camp_zone.gd" id="3_kln2b"]
+[ext_resource type="Script" uid="uid://bb2003wkjo3ly" path="res://Scripts/spot_marker.gd" id="4_rgh2o"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_2gqsk"]
 
@@ -36,6 +37,8 @@ emission = Color(0.8559914, 0.43421155, 0.14727533, 1)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2gqsk"]
 radius = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_jm5o6"]
 
 [node name="Node3D" type="Node3D" unique_id=782384193]
 
@@ -93,10 +96,11 @@ mesh = SubResource("BoxMesh_8qgrk")
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -5, 0.4, -5)
 mesh = SubResource("BoxMesh_x05tj")
 
-[node name="CampZone" type="Area3D" parent="CampSite" unique_id=1373706567 node_paths=PackedStringArray("bike", "prompt_label")]
+[node name="CampZone" type="Area3D" parent="CampSite" unique_id=1373706567 node_paths=PackedStringArray("bike", "prompt_label", "overlook_spot")]
 script = ExtResource("3_kln2b")
 bike = NodePath("../../Bike")
 prompt_label = NodePath("../../CanvasLayer/CampPromptLabel")
+overlook_spot = NodePath("../../OverlookSpot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CampSite/CampZone" unique_id=680616208]
 shape = SubResource("CylinderShape3D_2gqsk")
@@ -114,3 +118,14 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Press Enter to pitch camp"
 horizontal_alignment = 1
+
+[node name="OverlookSpot" type="Node3D" parent="." unique_id=320073849 node_paths=PackedStringArray("bike", "status_label", "camp_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -8)
+script = ExtResource("4_rgh2o")
+bike = NodePath("../Bike")
+status_label = NodePath("../CanvasLayer/CampPromptLabel")
+camp_zone = NodePath("../CampSite/CampZone")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OverlookSpot" unique_id=1042757565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_jm5o6")
