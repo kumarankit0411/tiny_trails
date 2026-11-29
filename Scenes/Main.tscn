@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://doxxdbkqunubo" path="res://Scripts/camp_zone.gd" id="3_kln2b"]
 [ext_resource type="Script" uid="uid://bb2003wkjo3ly" path="res://Scripts/spot_marker.gd" id="4_rgh2o"]
 [ext_resource type="Script" uid="uid://m888atn7uupk" path="res://Scripts/game_progress.gd" id="5_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://c2cspy0f08j1h" path="res://Assets/Models/Nature/tree_pineDefaultA.glb" id="6_v1gob"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_2gqsk"]
 
@@ -43,9 +44,24 @@ radius = 3.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_jm5o6"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8qgrk"]
+sky_top_color = Color(0.38184732, 0.6566882, 0.97884077, 1)
+sky_horizon_color = Color(0.99478227, 0.49091434, 0.3346019, 1)
+ground_bottom_color = Color(0.30673802, 0.09694176, 0.03674992, 1)
+
+[sub_resource type="Sky" id="Sky_xxlqu"]
+sky_material = SubResource("ProceduralSkyMaterial_8qgrk")
+
+[sub_resource type="Environment" id="Environment_2gqsk"]
+background_mode = 2
+sky = SubResource("Sky_xxlqu")
+
 [node name="Node3D" type="Node3D" unique_id=782384193]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2071206951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 25, 0)
+light_color = Color(0.9967477, 0.81458896, 0.51551116, 1)
+shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=749448725 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 3, 6)
@@ -150,3 +166,12 @@ mesh = SubResource("BoxMesh_jm5o6")
 [node name="GameProgress" type="Node" parent="." unique_id=424278807 node_paths=PackedStringArray("progress_label")]
 script = ExtResource("5_pbw6q")
 progress_label = NodePath("../CanvasLayer/ProgressLabel")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1527554343]
+environment = SubResource("Environment_2gqsk")
+
+[node name="Tree_01" type="Node3D" parent="." unique_id=678661748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -7)
+
+[node name="tree_pineDefaultA2" parent="Tree_01" unique_id=1205189664 instance=ExtResource("6_v1gob")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
