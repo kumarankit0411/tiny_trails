@@ -5,6 +5,7 @@ extends Area3D
 @export var trigger_radius: float = 3.0
 @export var overlook_spot: Node3D
 @export var game_progress: Node
+@export var tent_visual: Node3D
 
 var is_camped: bool = false
 
@@ -39,6 +40,8 @@ func _process(_delta: float) -> void:
 func _apply_camp_state() -> void:
 	if bike and bike.has_method("set_process"):
 		bike.set_process(not is_camped)
+	if tent_visual:
+		tent_visual.visible = is_camped
 	if is_camped and game_progress and game_progress.has_method("mark_discovered"):
 		game_progress.mark_discovered("camp_site")
 		
