@@ -1,122 +1,83 @@
-# Hanle — ADV Motorcycle Slice
+# Tiny Trails
 
-A playable, low-poly Himalayan ADV vertical slice for Godot 4.7.
-Ride a fictional **Kestrel 230** through a stylized **Hanle, Changthang** — prayer flags, a tea stall, horses, a camp, and the observatory on the hill.
+A cozy, Studio Ghibli-inspired low-poly all-terrain adventure motorbike game built in **Godot 4.7 (Forward+ / Jolt Physics)**.
 
-This is a vertical slice, not a finished game. The goal is to prove the feel and the place: a short, self-contained patch you can ride around, photograph, and refuel at.
+Ride low-poly ADV and dual-sport motorcycles across iconic real-world high-altitude landscapes — from the vast **Hanle Basin, Nurbu La, and Umling La (19,024 ft)** in Ladakh to **Spiti Valley** — with working suspension, dynamic surfaces (tarmac, gravel, river crossings, and snow), pitch-anywhere campfire camping under starry skies, and zero-stress exploration.
 
-![Hanle overview](Art/hanle_overview.png)
+![Tiny Trails — Riding into Hanle Valley](Art/Screenshots/hero_hanle_valley.png)
 
-![Hanle start](Art/hanle_start.png)
+## Gallery
 
-![Hanle photo mode](Art/hanle_photo.png)
+| Sherpa 450 & Cozy ADV Rider | Cozy Hanle Tea House & Village |
+| :---: | :---: |
+| ![Sherpa 450 close-up](Art/Screenshots/himmy450_closeup.png) | ![Hanle Tea House & Village](Art/Screenshots/tea_house_village.png) |
 
-## Run
+| High-Pass Snow Mode at Dusk | Pitch-Anywhere Camp Under Hanle Stars |
+| :---: | :---: |
+| ![High-Pass Snow Mode](Art/Screenshots/snow_mode_hanle.png) | ![Starry Night Campfire](Art/Screenshots/camp_starry_night.png) |
 
-1. Open this folder in **Godot 4.7.x** (the project uses the Forward+ renderer).
-2. Press **F5**. The main scene is `Scenes/Hanle.tscn`.
-3. Or from a terminal:
+## Key Features
+
+- **Real-World Himalayan Regions (4.8 km+ Open Terrain):**
+  - **Hanle → Nurbu La → Chisumle → Umling La → Demchok** (Ladakh, 4,290 m – 5,798 m) with Hanle Village, Tea House, Hanle Monastery turnoff, MACE 21m Telescope, Mt. Saraswati Observatory, Changthang river crossing, Chisumle Steel Arch Bridge, and Umling La Pass.
+  - **Spiti Valley** (`L` to switch regions) featuring Key Monastery, Chicham Bridge, and sweeping Himalayan gorges.
+- **Playable ADV & Dual-Sport Bikes (`Tab` to swap):**
+  - **Sherpa 450** (segmented Himalayan 450 homage with animated front/rear suspension, spinning spoked wheels, disc brakes, moving drive chain, and live 3D SubViewport dashboard).
+  - **Kestrel 230** (lightweight dual-sport ADV with rigged forks, swingarm, and removable panniers).
+- **Cozy Rider & Modular Gear (`G` to cycle gear, `B` for saddlebags):**
+  - Natural ADV touring posture with hands stitched to steering bars, body lean on corners, and left boot planting cleanly onto the ground when stopped.
+  - Modular helmets (ADV helmet + goggles, retro open-face, warm beanie), scarf, jacket, gloves, boots, and removable saddlebags that affect bike weight and handling.
+- **Pitch-Anywhere Camp & Relax Mode (`K` to camp, `E` to stoke fire):**
+  - Pull off onto any flat spot with your saddlebags to park the bike on its kickstand, unload luggage, pitch a glowing expedition tent, light a crackling bonfire, and unwind under Hanle's starry night sky.
+- **Dynamic Surfaces, Weather & Time of Day:**
+  - Unified multi-surface physics (`ROAD`, `DIRT`, `GRAVEL`, `WATER`, `PACKED_SNOW`, `DEEP_SNOW`) with water splash fans, dust plumes, and dynamic tire tracks in snow.
+  - **High-Pass Snow Mode (`N`)** with progressive snow accumulation, snowfall particles, and screen frost vignette.
+  - **Time-of-Day Cycle (`T`)** across Morning, Golden Hour, Dusk, and Starry Night with automatic bike headlight.
+- **Reactive Procedural Audio (`M` to mute):**
+  - RPM-linked single-cylinder thumper engine, surface foley, mountain wind, campfire crackle, and Relax Mode ambient pad.
+
+## Running the Project
+
+1. Install **Godot 4.7.x** (Forward+ renderer with Jolt Physics).
+2. Open this repository in Godot and press **F5** (main scene: `Scenes/Hanle.tscn`), or run from terminal:
 
 ```bash
 godot --path .
 ```
 
-The old prototype scene is still at `Scenes/Main.tscn`; it is not the main scene anymore.
-
 ## Controls
 
-| Input | Action |
+| Key | Action |
 | --- | --- |
-| W / ↑ | Throttle |
-| S / ↓ | Brake / reverse |
-| A / D or ← / → | Steer |
-| P | Toggle photo mode |
-| Mouse drag / scroll | Orbit / zoom in photo mode |
-| F | Capture a clean PNG |
-| Esc | Exit photo mode |
-| R | Reset bike to spawn |
-| E | Refuel at the tea stall |
+| `W / A / S / D` or Arrow Keys | Ride, steer & brake |
+| Mouse Drag | 360° orbit camera view |
+| `C` | Cycle camera (Rider / Follow / Handlebar) |
+| `Tab` | Hot-swap bike (`Sherpa 450` / `Kestrel 230`) |
+| `G` | Cycle rider gear & helmets |
+| `B` | Load / unload saddlebags |
+| `K` | Pitch / pack up camp (Relax Mode) |
+| `E` | Interact (refuel & chai at Tea House / stoke bonfire) |
+| `N` | Cycle High-Pass Snow Mode |
+| `T` | Cycle Time of Day (Morning / Golden Hour / Dusk / Night) |
+| `L` | Switch playable region (Hanle / Spiti) |
+| `P` / `F` | Toggle Photo Mode / capture clean PNG |
+| `M` | Mute / unmute audio |
+| `R` | Reset bike |
 
-Gamepad: A accelerate, B brake, X interact, Back photo mode, RB capture, Y reset.
+## Project Structure
 
-## What is in the slice
-
-- Procedural **760 m faceted Hanle basin** with a braided river, a ring of snow-capped mountains, and a hill for the observatory.
-- A winding **road** with shoulders, worn centre dashes, and reflector marker posts.
-- **Village** of flat-roofed houses, stupas, and prayer flags.
-- **Tea stall** with a warm lamp and a working refuel interaction.
-- **Camp** with tents, a campfire, seats, and prayer flags.
-- **Hanle Observatory** with domes and solar panels on the hill.
-- **Horses** grazing around the village, the camp, and the road.
-- **Road signs** for Hanle, Pangong, and Umling La.
-- **Rideable low-poly ADV bike and rider**: acceleration, braking, reverse, speed-sensitive steering, slope alignment, visual lean, spinning wheels, **working front fork and rear coil-over suspension**, fuel drain, gear display.
-- **Chase camera** with smoothing, speed FOV, and terrain collision avoidance.
-- **Photo mode** with orbit/zoom and clean screenshot capture.
-- **HUD** with place card, speed, gear, fuel, controls, refuel prompt, and photo overlay.
-- Golden-hour sky, distance fog, shadows, and flat-colour low-poly materials.
-
-## The bike
-
-The bike is a deliberately generic dual-sport called the **Kestrel 230**. It does not use Kawasaki branding, badges, or downloaded assets.
-
-The hero model is authored in Blender and exported with its full armature to `Assets/Models/Bike/kestrel230.glb`. `Scripts/bike_builder.gd` loads the rig, and `Scripts/bike_controller.gd` drives its bones every frame:
-
-- `handle_main` steers the whole front end: fork, fender, headlight, screen, handguards and mirrors.
-- `shock_f` slides the fork lowers for front suspension travel.
-- `shock_r` swings the rear arm, chain and wheel, and compresses the skinned coil spring and telescoping damper.
-- `wheel_f` / `wheel_r` spin on their axles.
-
-Load is taken from the terrain slope, braking dive and throttle squat, so the suspension visibly works while riding. The livery is white with blue fenders, handguard trim and pannier lids; the rider is built into the same rig. A primitive build remains in `bike_builder.gd` as a safe fallback.
-
-![Kestrel 230](Art/kestrel_side.png)
-
-## Project layout
-
-```
+```text
 Scenes/
-  Hanle.tscn          # main scene (world builder root)
-  Bike.tscn           # CharacterBody3D + capsule, builds visuals at runtime
-  Main.tscn           # old prototype, preserved
+  Hanle.tscn                # Main playable scene (GameSession -> HanleRegion)
+  Bike.tscn                 # CharacterBody3D bike controller with capsule collider
+Prefabs/                    # Reusable hero landmark scenes
 Scripts/
-  world_builder.gd    # assembles terrain, road, village, camp, observatory, bike, camera, HUD
-  terrain.gd          # Hanle height field, mesh, colours, collision
-  road.gd             # curve-based road ribbon, shoulders, dashes, marker posts
-  lowpoly.gd          # reusable low-poly prop builders
-  bike_builder.gd     # loads the rigged Kestrel 230 GLB (procedural fallback)
-  bike_controller.gd  # arcade controller, bone steering and suspension
-  ride_camera.gd      # chase camera + photo mode + PNG capture
-  hud.gd              # HUD and prompts
-  input_setup.gd      # runtime input action registration
-  horse.gd            # idle horse animation
-Assets/
-  Models/Bike/kestrel230.glb  # Blender-authored bike, rider and suspension rig
+  Core/                     # GameSession, bikes, rider pose/gear, camp, weather, audio, junctions, validator
+  Regions/                  # HanleRegion & SpitiRegion implementations
+  Shaders/                  # Cozy cel-toon, outlines, terrain, roads, junctions, water, clouds, sky & stars
+Assets/Models/              # Blender-authored bikes, rigged rider, helmets, props & landmarks
 Art/
-  hanle_start.png     # preview
-  hanle_photo.png     # clean in-game photo
-  kestrel_side.png    # Kestrel 230 side view
+  Screenshots/              # Clean 1920x1080 in-game captures
+  Textures/Ghibli/          # Hand-painted gouache textures
+Data/                       # GPS-verified route & road surface profile data
 ```
-
-## Photo capture
-
-Photos are saved as PNGs to:
-
-```
-user://screenshots/hanle_<timestamp>.png
-```
-
-On macOS that is:
-
-```
-~/Library/Application Support/Godot/app_userdata/adv-camp-slice/screenshots/
-```
-
-The HUD hides itself for the capture, so the PNG is clean.
-
-## Known limitations / next steps
-
-- The rider is a static rigged mesh with no animation; there is no audio yet.
-- Weather is clear golden hour only; rain/snow/dust and time of day are not implemented yet.
-- Maintenance is not modelled yet. Fuel is a simple drain + refuel loop.
-- Only one patch exists. The next patches are **Gata Loops** and **Pangong**.
-- The bike has no engine sound or crash state yet.
-- The old prototype in `Scenes/Main.tscn` is untouched and still uses its own scripts.
