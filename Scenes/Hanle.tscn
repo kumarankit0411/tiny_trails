@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqtkewkbq2wm5"]
+
+[ext_resource type="Script" uid="uid://bniftysxd6cyy" path="res://Scripts/world_builder.gd" id="1_world"]
+
+[node name="Hanle" type="Node3D" unique_id=1744969278]
+script = ExtResource("1_world")

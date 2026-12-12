@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/bike_controller.gd" id="1_bike"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bike"]
+radius = 0.285
+height = 2.05
+
+[node name="Bike" type="CharacterBody3D"]
+script = ExtResource("1_bike")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.37, 0)
+shape = SubResource("CapsuleShape3D_bike")

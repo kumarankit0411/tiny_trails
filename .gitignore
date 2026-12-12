@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# OS & local IDE/agent files
+.DS_Store
+**/.DS_Store
+.cursor/

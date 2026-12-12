@@ -1,0 +1,146 @@
+{
+  "region_id": "hanle_umling_la_demchok",
+  "title": "Hanle · Nurbu La · Chisumle · Umling La · Demchok",
+  "country": "India (Eastern Ladakh / Changthang)",
+  "projection": {
+    "origin_name": "Hanle Village & Tea House",
+    "origin_lat": 32.7820,
+    "origin_lon": 78.9850,
+    "km_per_deg_lat": 110.90,
+    "km_per_deg_lon": 93.60,
+    "real_road_km_est": 75.7,
+    "game_road_km": 4.8,
+    "compression_ratio": 15.8,
+    "world_size_x_m": 4400.0,
+    "world_size_z_m": 2400.0,
+    "coord_convention": "Godot +X = East, -Z = North, +Y = Up (altitude_m = 4290 + world_y * 7.8)"
+  },
+  "landmarks": [
+    {
+      "id": "mace_telescope",
+      "name": "MACE 21m Gamma-Ray Telescope",
+      "lat": 32.7800,
+      "lon": 78.9600,
+      "elevation_m": 4270,
+      "real_offset_km": { "east": -2.34, "north": -0.22 },
+      "game_pos": { "x": -1560.0, "z": -565.0 },
+      "role": "landmark_spur"
+    },
+    {
+      "id": "iao_observatory",
+      "name": "Indian Astronomical Observatory (Mt. Saraswati)",
+      "lat": 32.7794,
+      "lon": 78.9642,
+      "elevation_m": 4500,
+      "real_offset_km": { "east": -1.95, "north": -0.29 },
+      "game_pos": { "x": -1680.0, "z": -490.0 },
+      "role": "landmark_spur"
+    },
+    {
+      "id": "hanle_village",
+      "name": "Hanle Village & Tea House",
+      "lat": 32.7820,
+      "lon": 78.9850,
+      "elevation_m": 4290,
+      "real_offset_km": { "east": 0.00, "north": 0.00 },
+      "game_pos": { "x": -1250.0, "z": -610.0 },
+      "role": "start_refuel_oasis"
+    },
+    {
+      "id": "hanle_monastery",
+      "name": "Hanle Monastery (Gompa)",
+      "lat": 32.7906,
+      "lon": 79.0020,
+      "elevation_m": 4340,
+      "real_offset_km": { "east": 1.59, "north": 0.95 },
+      "game_pos": { "x": -1110.0, "z": -715.0 },
+      "role": "landmark_spur"
+    },
+    {
+      "id": "changthang_ford",
+      "name": "Changthang Cold Desert & Glacial River Ford",
+      "lat": 32.7050,
+      "lon": 79.0250,
+      "elevation_m": 4410,
+      "real_offset_km": { "east": 3.74, "north": -8.54 },
+      "game_pos": { "x": -960.0, "z": 15.0 },
+      "role": "water_crossing_camp"
+    },
+    {
+      "id": "nurbu_la_top",
+      "name": "Nurbu La Top (17,328 ft)",
+      "lat": 32.6167,
+      "lon": 79.0667,
+      "elevation_m": 5282,
+      "real_offset_km": { "east": 7.65, "north": -18.33 },
+      "game_pos": { "x": -680.0, "z": 665.0 },
+      "role": "high_pass_open_plain"
+    },
+    {
+      "id": "chisumle_bridge",
+      "name": "Chisumle Steel Arch Bridge & BRO Cafe",
+      "lat": 32.6486,
+      "lon": 79.1753,
+      "elevation_m": 4550,
+      "real_offset_km": { "east": 17.81, "north": -14.79 },
+      "game_pos": { "x": 45.0, "z": 395.0 },
+      "role": "bridge_refuel"
+    },
+    {
+      "id": "umling_la_summit",
+      "name": "Umling La Summit (19,024 ft / 5,798 m)",
+      "lat": 32.6931,
+      "lon": 79.2715,
+      "elevation_m": 5798,
+      "real_offset_km": { "east": 26.81, "north": -9.86 },
+      "game_pos": { "x": 685.0, "z": 20.0 },
+      "role": "crown_summit_pass"
+    },
+    {
+      "id": "demchok_valley",
+      "name": "Demchok Border Valley",
+      "lat": 32.7038,
+      "lon": 79.4467,
+      "elevation_m": 4200,
+      "real_offset_km": { "east": 43.21, "north": -8.67 },
+      "game_pos": { "x": 1680.0, "z": -65.0 },
+      "role": "destination_camp_oasis"
+    }
+  ],
+  "segments": [
+    { "from": "hanle_village", "to": "changthang_ford", "bearing_deg": 156.3, "compass": "SSE", "real_road_km": 12.3, "game_road_km": 0.78, "surface": "gravel", "notes": "Paved BRO stretch through Hanle village transitioning to open Changthang dirt/gravel track & shallow glacial ford" },
+    { "from": "changthang_ford", "to": "norbu_la_top", "bearing_deg": 158.3, "compass": "SSE", "real_road_km": 13.9, "game_road_km": 0.88, "surface": "gravel_switchbacks", "notes": "Unpaved high-altitude dirt & loose shale switchbacks with rocky bad patches up to 17,328 ft" },
+    { "from": "norbu_la_top", "to": "chisumle_bridge", "bearing_deg": 70.8, "compass": "ENE", "real_road_km": 14.2, "game_road_km": 0.90, "surface": "gravel_descent", "notes": "Gravel mountain descent transitioning to BRO tarmac approach at Chisumle Bridge" },
+    { "from": "chisumle_bridge", "to": "umling_la_summit", "bearing_deg": 61.3, "compass": "ENE", "real_road_km": 13.6, "game_road_km": 0.86, "surface": "bro_tarmac_switchbacks", "notes": "Project Himank blacktop tarmac switchbacks with occasional snowmelt broken-tarmac hairpin patches" },
+    { "from": "umling_la_summit", "to": "demchok_valley", "bearing_deg": 85.9, "compass": "E", "real_road_km": 21.7, "game_road_km": 1.38, "surface": "bro_tarmac_descent", "notes": "Smooth BRO blacktop sweeping down to Demchok border valley with two short rocky landslide/broken patches" }
+  ],
+  "road_surface_profiles": {
+    "main_gravel_route": [
+      { "t0": 0.00, "t1": 0.28, "surface": "tarmac", "roughness": 0.04, "label": "Loma Approach, Hanle Village & IAO Fork BRO Blacktop" },
+      { "t0": 0.28, "t1": 0.39, "surface": "gravel", "roughness": 0.24, "label": "Changthang Open Plain Dirt Track" },
+      { "t0": 0.38, "t1": 0.43, "surface": "water_crossing", "roughness": 0.38, "label": "Changthang Glacial Stream Crossing" },
+      { "t0": 0.43, "t1": 0.56, "surface": "gravel", "roughness": 0.28, "label": "Open Changthang Plain Track" },
+      { "t0": 0.56, "t1": 0.68, "surface": "bad_patch", "roughness": 0.58, "label": "Nurbu La Loose Shale Plain" },
+      { "t0": 0.68, "t1": 0.78, "surface": "gravel", "roughness": 0.32, "label": "Nurbu La Top Vast Open Plain (17,328 ft)" },
+      { "t0": 0.78, "t1": 0.88, "surface": "bad_patch", "roughness": 0.52, "label": "Nurbu La East Scree Track" },
+      { "t0": 0.88, "t1": 0.95, "surface": "gravel", "roughness": 0.26, "label": "Chisumle Valley Approach" },
+      { "t0": 0.95, "t1": 1.00, "surface": "broken_tarmac", "roughness": 0.20, "label": "Chisumle Bridge West Approach" }
+    ],
+    "main_tarmac_route": [
+      { "t0": 0.00, "t1": 0.20, "surface": "tarmac", "roughness": 0.04, "label": "Chisumle BRO Fresh Blacktop" },
+      { "t0": 0.20, "t1": 0.26, "surface": "broken_tarmac", "roughness": 0.42, "label": "Snowmelt Hairpin Patch" },
+      { "t0": 0.26, "t1": 0.48, "surface": "tarmac", "roughness": 0.05, "label": "Umling La Project Himank Blacktop" },
+      { "t0": 0.48, "t1": 0.54, "surface": "broken_tarmac", "roughness": 0.32, "label": "Umling La Frost-Heave Crest" },
+      { "t0": 0.54, "t1": 0.72, "surface": "tarmac", "roughness": 0.05, "label": "East Umling La Sweeping Blacktop" },
+      { "t0": 0.72, "t1": 0.78, "surface": "bad_patch", "roughness": 0.58, "label": "Landslide Scree Repair Zone" },
+      { "t0": 0.78, "t1": 1.00, "surface": "tarmac", "roughness": 0.04, "label": "Demchok Frontier Highway" }
+    ],
+    "iao_spur": [
+      { "t0": 0.00, "t1": 1.00, "surface": "tarmac", "roughness": 0.05, "label": "Mt. Saraswati Observatory Paved Road" }
+    ],
+    "gompa_spur": [
+      { "t0": 0.00, "t1": 0.65, "surface": "gravel", "roughness": 0.28, "label": "Hanle Monastery Gravel Trail" },
+      { "t0": 0.65, "t1": 1.00, "surface": "bad_patch", "roughness": 0.52, "label": "Gompa Crag Rocky Climb" }
+    ]
+  }
+}

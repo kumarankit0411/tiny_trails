@@ -45,7 +45,7 @@ radius = 3.0
 [sub_resource type="BoxMesh" id="BoxMesh_jm5o6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8qgrk"]
-sky_top_color = Color(0.38184732, 0.6566882, 0.97884077, 1)
+sky_top_color = Color(0.27981856, 0.57868856, 0.9492716, 1)
 sky_horizon_color = Color(0.99478227, 0.49091434, 0.3346019, 1)
 ground_bottom_color = Color(0.30673802, 0.09694176, 0.03674992, 1)
 
