@@ -81,3 +81,7 @@ Art/
   Textures/Ghibli/          # Hand-painted gouache textures
 Data/                       # GPS-verified route & road surface profile data
 ```
+
+## License
+
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
